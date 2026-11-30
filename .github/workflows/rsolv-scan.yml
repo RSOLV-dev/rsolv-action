@@ -35,9 +35,9 @@ jobs:
       issues: ${{ steps.host.outputs.issues }}
       pipeline_run_id: ${{ steps.host.outputs.pipeline_run_id }}
     env:
-      RSOLV_HOST_VERSION: "0.2.1"
-      RSOLV_HOST_SHA256_X64: "a8d19115a0947a9dfe61f8601a7071b7b8f4d3a0ab0720bbdad883ced907d746"
-      RSOLV_HOST_SHA256_ARM64: "8096882c3d14cbc8a2b0a6ef348dfcfc1aa45ec8baf49401006e84c7c7b85cad"
+      RSOLV_HOST_VERSION: "0.2.2"
+      RSOLV_HOST_SHA256_X64: "9a137a4c02bdde81af4bf31131c3ef999e7c0d65807ece7ce6094d9b676f9763"
+      RSOLV_HOST_SHA256_ARM64: "73aa82536cd821c44663adffeba4136f699afc3123850b90dfd35a22a005d1f6"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
