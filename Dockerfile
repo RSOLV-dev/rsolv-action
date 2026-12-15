@@ -131,7 +131,26 @@ ENV HOME=/opt/home \
     MISE_YES=1
 RUN printf '#!/bin/sh\nexec /usr/bin/node /opt/rsolv/cli.js "$@"\n' > /usr/local/bin/rsolv-sandbox \
  && chmod 0755 /usr/local/bin/rsolv-sandbox \
- && ln -s /usr/lib/postgresql/*/bin/initdb /usr/lib/postgresql/*/bin/pg_ctl /usr/local/bin/
+ && test -x /usr/lib/postgresql/17/bin/initdb \
+ && ln -s /usr/lib/postgresql/17/bin/initdb /usr/lib/postgresql/17/bin/pg_ctl /usr/local/bin/
+# RFC-151 §3.4 (S1): PGDG clients for exactly the pin table's Postgres majors
+# (scripts/sandbox-pg-majors.txt; scripts/check-sandbox-pg-clients.sh asserts it).
+# The key file must hold exactly one key, with the pinned fingerprint, or the
+# build fails. PGDG's libpq (currently 19) replaces Debian's, and PGDG's 17
+# replaces Debian's 17 server.
+# gnupg stays: mise may verify runtime downloads with it.
+COPY scripts/sandbox-pg-majors.txt /tmp/pg-majors
+RUN set -eu; \
+    apt-get update; apt-get install -y --no-install-recommends gnupg; \
+    export GNUPGHOME="$(mktemp -d)"; \
+    curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /tmp/pgdg.asc; \
+    test "$(gpg --show-keys --with-colons /tmp/pgdg.asc | awk -F: '$1=="pub"{getline; print $10}')" = B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8; \
+    install -d /etc/apt/keyrings; gpg --batch --yes --dearmor -o /etc/apt/keyrings/pgdg.gpg /tmp/pgdg.asc; \
+    . /etc/os-release; \
+    echo "deb [signed-by=/etc/apt/keyrings/pgdg.gpg] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" > /etc/apt/sources.list.d/pgdg.list; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends $(sed 's/^/postgresql-client-/' /tmp/pg-majors); \
+    apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/pgdg.asc /tmp/pg-majors "$GNUPGHOME"
 WORKDIR /work
 # No entrypoint: the host starts the container with its own and runs each
 # subcommand through docker exec.

@@ -125,6 +125,7 @@ jobs:
         run: >-
           shellcheck scripts/pin-host.sh scripts/pin-sandbox.sh scripts/check-first-parent.sh
           scripts/verify-sandbox-oci.sh scripts/check-workflow-pins.sh scripts/test-v5-workflows.sh
+          scripts/check-sandbox-pg-clients.sh
       - name: Workflow tooling and host launch tests
         run: scripts/test-v5-workflows.sh
       # The first v5 release adds --strict.
