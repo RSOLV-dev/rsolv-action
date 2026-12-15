@@ -13,8 +13,11 @@ have=$(run sh "$img" -c 'ls /usr/lib/postgresql' | sort -n | tr '\n' ' ')
 [ "$have" = "$want" ] || { echo "::error::client majors are '$have', the allowlist is '$want'" >&2; exit 1; }
 for m in $want; do
   for b in pg_dump psql pg_restore; do
-    v=$(run "/usr/lib/postgresql/$m/bin/$b" "$img" --version 2>&1) || true
-    [[ $v =~ \(PostgreSQL\)\ $m\. ]] || { echo "::error::major $m $b: $v" >&2; exit 1; }
+    # Both the exit status and the version: a binary that prints the right version and then
+    # fails is broken.
+    status=0
+    v=$(run "/usr/lib/postgresql/$m/bin/$b" "$img" --version 2>&1) || status=$?
+    [[ $status = 0 && $v =~ \(PostgreSQL\)\ $m\. ]] || { echo "::error::major $m $b (exit $status): $v" >&2; exit 1; }
   done
 done
 s=$(run sh "$img" -c 'readlink -f "$(command -v initdb)" "$(command -v pg_ctl)"' | tr '\n' ' ')
