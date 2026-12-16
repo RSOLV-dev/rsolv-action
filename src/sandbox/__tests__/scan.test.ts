@@ -73,7 +73,10 @@ describe('runScan', () => {
     labels.forEach((l) => expect(l.color).toMatch(/^[0-9a-f]{6}$/));
   });
 
-  it('scans the local files and ends with done: the issues it filed, the manifests and the files scanned', async () => {
+  it('scans the local files and ends with done: the issues it filed, the manifests, the files scanned and the workflows', async () => {
+    fs.mkdirSync(path.join(work, '.github/workflows'), { recursive: true });
+    fs.writeFileSync(path.join(work, '.github/workflows/ci.yml'), 'on: push');
+
     const { host, outcome, done } = await scan(table());
 
     expect(outcome).toBe('resolved');
@@ -92,6 +95,7 @@ describe('runScan', () => {
         ],
         manifest_files: { 'package.json': '{"name":"app"}' },
         files_scanned: ['app.js'],
+        ci_workflows: [{ path: '.github/workflows/ci.yml', bytes: 8 }],
       },
     });
   });
