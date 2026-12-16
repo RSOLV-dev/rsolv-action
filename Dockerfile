@@ -131,7 +131,24 @@ ENV HOME=/opt/home \
     MISE_YES=1
 RUN printf '#!/bin/sh\nexec /usr/bin/node /opt/rsolv/cli.js "$@"\n' > /usr/local/bin/rsolv-sandbox \
  && chmod 0755 /usr/local/bin/rsolv-sandbox \
- && ln -s /usr/lib/postgresql/*/bin/initdb /usr/lib/postgresql/*/bin/pg_ctl /usr/local/bin/
+ && test -x /usr/lib/postgresql/17/bin/initdb \
+ && ln -s /usr/lib/postgresql/17/bin/initdb /usr/lib/postgresql/17/bin/pg_ctl /usr/local/bin/
+# RFC-151 §3.4 (S1): PGDG clients for exactly the pin table's Postgres majors
+# (scripts/sandbox-pg-majors.txt; scripts/check-sandbox-pg-clients.sh asserts it).
+# install-pgdg-key.sh refuses any key but the pinned one, in the download and in
+# the keyring apt trusts. PGDG's libpq (currently 19) replaces Debian's, and
+# PGDG's 17 replaces Debian's 17 server. gnupg is new here, and stays: mise may
+# verify runtime downloads with it.
+COPY scripts/sandbox-pg-majors.txt /tmp/pg-majors
+COPY scripts/install-pgdg-key.sh /tmp/install-pgdg-key.sh
+RUN set -eu; \
+    apt-get update; apt-get install -y --no-install-recommends gnupg; \
+    sh /tmp/install-pgdg-key.sh /etc/apt/keyrings/pgdg.gpg; \
+    . /etc/os-release; \
+    echo "deb [signed-by=/etc/apt/keyrings/pgdg.gpg] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" > /etc/apt/sources.list.d/pgdg.list; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends $(sed 's/^/postgresql-client-/' /tmp/pg-majors); \
+    apt-get clean; rm -rf /var/lib/apt/lists/* /tmp/pg-majors /tmp/install-pgdg-key.sh
 WORKDIR /work
 # No entrypoint: the host starts the container with its own and runs each
 # subcommand through docker exec.

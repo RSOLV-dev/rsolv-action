@@ -101,6 +101,8 @@ jobs:
           test "$(docker run --rm --user 1001:118 -e HOME=/opt/home rsolv-sandbox:ci sh -c 'env | grep -cE "^(GITHUB_|ACTIONS_|RSOLV_)" || true')" = 0
           printf '0\n' | docker run -i --rm --user 1001:118 -e HOME=/opt/home -v "$PWD/test-fixtures:/work:ro" rsolv-sandbox:ci \
             rsolv-sandbox bootstrap | tail -n1 | jq -e .ok
+          scripts/check-sandbox-pg-clients.sh rsolv-sandbox:ci
+          scripts/smoke-sandbox-db.sh rsolv-sandbox:ci
 
   workflow-lint:
     runs-on: ubuntu-latest
@@ -125,6 +127,7 @@ jobs:
         run: >-
           shellcheck scripts/pin-host.sh scripts/pin-sandbox.sh scripts/check-first-parent.sh
           scripts/verify-sandbox-oci.sh scripts/check-workflow-pins.sh scripts/test-v5-workflows.sh
+          scripts/check-sandbox-pg-clients.sh scripts/smoke-sandbox-db.sh scripts/install-pgdg-key.sh
       - name: Workflow tooling and host launch tests
         run: scripts/test-v5-workflows.sh
       # The first v5 release adds --strict.
