@@ -102,6 +102,15 @@ describe('ciWorkflows', () => {
       expect(await ciWorkflows(root)).toBeNull();
     });
 
+    it('when a workflow name is longer than 100 characters before the extension', async () => {
+      const root = repo();
+      writeFileSync(join(root, `.github/workflows/${'a'.repeat(100)}.yml`), '');
+      expect(await ciWorkflows(root)).toHaveLength(1);
+
+      writeFileSync(join(root, `.github/workflows/${'a'.repeat(101)}.yml`), '');
+      expect(await ciWorkflows(root)).toBeNull();
+    });
+
     it('when there are more than 64 workflows', async () => {
       const root = repo();
       for (let i = 0; i < 65; i++) writeFileSync(join(root, `.github/workflows/w${i}.yml`), '');
