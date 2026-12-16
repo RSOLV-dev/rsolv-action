@@ -4,6 +4,7 @@ import { ScanOrchestrator } from '../scanner/scan-orchestrator.js';
 import { LocalFileSource } from '../scanner/local-file-source.js';
 import { REQUIRED_LABELS } from '../github/label-manager.js';
 import { logger } from '../utils/logger.js';
+import { ciWorkflows } from './ci-workflows.js';
 
 // The platform refuses a registration with more (3c Task 14).
 const MAX_FILES_SCANNED = 20_000;
@@ -74,6 +75,7 @@ export async function runScan(reader: FrameReader, writer: Writer, cwd: string):
       issues,
       manifest_files: result.manifestFiles ?? {},
       files_scanned: (result.fileList ?? []).slice(0, MAX_FILES_SCANNED),
+      ci_workflows: await ciWorkflows(cwd),
     },
   });
 }
