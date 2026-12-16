@@ -68,6 +68,14 @@ describe('ciWorkflows', () => {
     expect(await ciWorkflows(root)).toHaveLength(64);
   });
 
+  it('lists a directory of exactly 1,024 entries, the most it reads, counting every entry', async () => {
+    const root = repo(); // `nested` + ci.yml + 1,022 others = 1,024
+    writeFileSync(join(root, '.github/workflows/ci.yml'), 'on: push');
+    for (let i = 0; i < 1022; i++) writeFileSync(join(root, `.github/workflows/n${i}.txt`), '');
+
+    expect(await ciWorkflows(root)).toEqual([{ path: '.github/workflows/ci.yml', bytes: 8 }]);
+  });
+
   it('sorts by path whatever order the directory yields', async () => {
     const root = repo();
     writeFileSync(join(root, '.github/workflows/a.yml'), 'a');
@@ -115,10 +123,10 @@ describe('ciWorkflows', () => {
       expect(await ciWorkflows(root)).toBeNull();
     });
 
-    it('when .github/workflows holds more than 1,024 entries, YAML or not', async () => {
-      const root = repo();
+    it('when .github/workflows holds 1,025 entries, YAML or not', async () => {
+      const root = repo(); // `nested` + ci.yml + 1,023 others = 1,025
       writeFileSync(join(root, '.github/workflows/ci.yml'), 'on: push');
-      for (let i = 0; i < 1024; i++) writeFileSync(join(root, `.github/workflows/n${i}.txt`), '');
+      for (let i = 0; i < 1023; i++) writeFileSync(join(root, `.github/workflows/n${i}.txt`), '');
 
       expect(await ciWorkflows(root)).toBeNull();
     });
