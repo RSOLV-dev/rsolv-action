@@ -39,8 +39,8 @@ jobs:
           RSOLV_API_URL: ${{ inputs.api_url }}
           ISSUE: ${{ inputs.issue }}
           GITHUB_TOKEN: ${{ github.token }}
-          RSOLV_DECISION_KEYS_PRODUCTION: '[{"kid":"prod-2026-11-11-a","public_key":"69gd_XqTO-Gn1y6x7XZbhtBP37anT9CuT4uB-5rQ4Rg","not_after":"2027-02-08"},{"kid":"prod-2026-11-11-b","public_key":"K9WhcK8e_MZNmccYk5rTbO6-2jUN7dIzI26lg5RIX3w","not_after":"2027-02-08"}]'
-          RSOLV_DECISION_KEYS_STAGING: '[{"kid":"staging-2026-11-11-a","public_key":"_kE04eys8YcBodEOSE3gBMVsntOiDKxQVSA8azAv_X0","not_after":"2027-02-08"},{"kid":"staging-2026-11-11-b","public_key":"hYunpVazgyMrD6ftjPuqyN9wYxwgeil9z1NSWYhf-q4","not_after":"2027-02-08"}]'
+          RSOLV_DECISION_KEYS_PRODUCTION: '[{"kid":"prod-2026-12-17-a","public_key":"zC2MgfYp9u8O4RPeaMpsIaoKK810uk29vThUGIlLc1w","not_after":"2027-03-16"},{"kid":"prod-2026-12-17-b","public_key":"oHcIXMC4dkfduWUnoZNSjLxn-M0cCkH5CC3fqNYnnhI","not_after":"2027-03-16"},{"kid":"prod-2026-11-11-a","public_key":"69gd_XqTO-Gn1y6x7XZbhtBP37anT9CuT4uB-5rQ4Rg","not_after":"2027-02-08"},{"kid":"prod-2026-11-11-b","public_key":"K9WhcK8e_MZNmccYk5rTbO6-2jUN7dIzI26lg5RIX3w","not_after":"2027-02-08"}]'
+          RSOLV_DECISION_KEYS_STAGING: '[{"kid":"staging-2026-12-17-a","public_key":"rsdWZVI7j0vN8krk3xp9lht1M1vhWKFLdMGXIMVXR9g","not_after":"2027-03-16"},{"kid":"staging-2026-12-17-b","public_key":"5JCCahwgILZJ6sRDMBERvZponoG06RiyllWZ4LlPRg0","not_after":"2027-03-16"},{"kid":"staging-2026-11-11-a","public_key":"_kE04eys8YcBodEOSE3gBMVsntOiDKxQVSA8azAv_X0","not_after":"2027-02-08"},{"kid":"staging-2026-11-11-b","public_key":"hYunpVazgyMrD6ftjPuqyN9wYxwgeil9z1NSWYhf-q4","not_after":"2027-02-08"}]'
         run: |
           # BEGIN install-host
           # Download the pinned host, check its SHA-256, and run `version` once, alone, so it
