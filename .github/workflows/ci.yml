@@ -128,8 +128,11 @@ jobs:
           shellcheck scripts/pin-host.sh scripts/pin-sandbox.sh scripts/check-first-parent.sh
           scripts/verify-sandbox-oci.sh scripts/check-workflow-pins.sh scripts/test-v5-workflows.sh
           scripts/check-sandbox-pg-clients.sh scripts/smoke-sandbox-db.sh scripts/install-pgdg-key.sh
+          scripts/check-readme-claims.sh
       - name: Workflow tooling and host launch tests
         run: scripts/test-v5-workflows.sh
       # The first v5 release adds --strict.
       - name: Host pins and decision keys agree
         run: scripts/check-workflow-pins.sh
+      - name: README and docs make no banned claims
+        run: scripts/check-readme-claims.sh

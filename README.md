@@ -105,7 +105,7 @@ Run scan without processing fixes. Good for understanding your security posture 
 
 SCAN finds it. VALIDATE proves it with tests. MITIGATE ships the fix.
 
-1. **SCAN** — 180+ security patterns across 7 languages. AST checks cut false positives before you see them.
+1. **SCAN** — Security patterns for JavaScript, TypeScript, Python, Ruby, Java, PHP, and Elixir. AST checks cut false positives before you see them.
 2. **VALIDATE** — Writes tests describing secure behavior against the real code path. If they can't prove the vulnerability, no fix is attempted.
 3. **MITIGATE** — Writes the fix, makes the tests pass, and opens a PR with an educational explanation.
 
@@ -158,7 +158,7 @@ This uploads a structured JSON + markdown report as a workflow artifact — usef
 
 ## Security Coverage
 
-### 180+ Security Patterns across 7 Languages
+### Security Patterns
 
 OWASP Top 10 coverage for JavaScript, TypeScript, Python, Ruby, Java, PHP, and Elixir:
 
@@ -222,7 +222,7 @@ Copy [`.github/workflows/TEMPLATE-rsolv-v5.yml`](.github/workflows/TEMPLATE-rsol
 | `rsolv-issue.yml` | Per issue: calls `rsolv-work.yml`, then `rsolv-verify.yml` when a fix was uploaded | what its jobs need |
 | `rsolv-work.yml` | VALIDATE and MITIGATE one issue in the sandbox | `contents: read`, `id-token: write` |
 | `rsolv-verify.yml` | RED, then GREEN, for the uploaded fix on a fresh checkout | `contents: read`, `id-token: write` |
-| `rsolv-publish.yml` | The test and fix as a pull request (not wired yet) | `contents: write`, `pull-requests: write`, `issues: write`, `id-token: write` |
+| `rsolv-publish.yml` | The verified test and fix as a pull request | `contents: write`, `pull-requests: write`, `issues: write`, `id-token: write` |
 
 Each job downloads the [`rsolv-host`](https://github.com/RSOLV-dev/rsolv-host) client, checks it against a SHA-256 pinned in the workflow before every run, and starts it with a minimal environment. The pins are written only after the release's build provenance verifies (`scripts/pin-host.sh`).
 
@@ -267,4 +267,4 @@ This software is proprietary. See [LICENSE](LICENSE) for terms.
 
 ---
 
-**Forget the 200 findings. Focus on the 20 proven PRs.** RSOLV writes tests describing secure behavior, proves your code fails them, and ships the fix. Start free at [rsolv.dev/signup](https://rsolv.dev/signup).
+**Review the proof, not a pile of alerts.** RSOLV writes tests describing secure behavior, proves your code fails them, and ships the fix. Start free at [rsolv.dev/signup](https://rsolv.dev/signup).
