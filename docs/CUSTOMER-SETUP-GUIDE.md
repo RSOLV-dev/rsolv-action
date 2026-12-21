@@ -95,7 +95,7 @@ GitHub Actions matrix strategy -- one vulnerability per PR, no scope leak.
 ## How It Works
 
 ### 1. SCAN Phase -- Finding Vulnerabilities
-- RSOLV scans your codebase using 170+ security patterns with AST validation
+- RSOLV scans your codebase using the RSOLV detection pattern library with AST validation (current count at rsolv.dev)
 - Detects OWASP Top 10 vulnerabilities, CVEs, and framework-specific issues
 - Groups similar vulnerabilities to avoid issue spam
 - Outputs `pipeline_run_id` and `issue_numbers` for the process step
@@ -175,7 +175,7 @@ fixes:
 
 Your API key provides access to our complete pattern library:
 
-- **With API Key**: All 172 security patterns across 6 languages and frameworks
+- **With API Key**: The full detection pattern library (current count at rsolv.dev)
 - **Demo Mode**: ~20 basic patterns for evaluation (no API key required)
 
 All paying customers receive access to the complete pattern library with no tiers or restrictions.

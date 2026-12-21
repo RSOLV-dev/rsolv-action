@@ -133,7 +133,7 @@ When in scan mode:
 
 ## Supported Vulnerabilities
 
-RSOLV scans for 170+ security patterns across 6 languages:
+RSOLV scans with its detection pattern library (current count at rsolv.dev) across these languages:
 
 ### Languages
 - JavaScript/TypeScript

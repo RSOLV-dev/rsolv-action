@@ -17,7 +17,12 @@ banned=(
   'not stored by providers'
   'billing for deployed fixes'
   '200 findings'
-  '180\+'
+  # The README can't call platform code, so it states no coverage numbers at all (the platform
+  # renders them from Rsolv.ProductConfig.coverage/0; see rsolv.dev).
+  '[0-9]+\+? (security |detection )patterns'
+  '[0-9]+ (programming )?languages'
+  'production-tested'
+  'every finding[^.]{0,40}(proven|backed by|has a test)'
   # Inflated pattern counts verify-pattern-count.yml used to refuse.
   '(^|[^0-9])(448|80)\+'
   'not wired yet'
