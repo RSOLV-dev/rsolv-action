@@ -86,7 +86,7 @@ jobs:
 ## What You Get
 
 ### Security Scanning
-- 172+ security patterns across 6 languages
+- The full detection pattern library (current count at rsolv.dev)
 - OWASP Top 10 coverage
 - Framework-specific patterns (Rails, Django, React, etc.)
 - CVE detection (Log4Shell, Spring4Shell, etc.)

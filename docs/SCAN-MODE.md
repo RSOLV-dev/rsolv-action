@@ -4,7 +4,7 @@ RSOLV can now proactively scan your repository for security vulnerabilities and 
 
 ## How It Works
 
-1. **Scan**: RSOLV scans your entire repository for security vulnerabilities using 170+ patterns with AST validation
+1. **Scan**: RSOLV scans your entire repository for security vulnerabilities using its detection pattern library with AST validation
 2. **Issue Creation**: Vulnerabilities are grouped by type and GitHub issues are created
 3. **Process**: Each issue is processed independently -- VALIDATE generates a RED test, MITIGATE applies the fix
 
@@ -133,7 +133,7 @@ When in scan mode:
 
 ## Supported Vulnerabilities
 
-RSOLV scans for 170+ security patterns across 6 languages:
+RSOLV scans with its detection pattern library (current count at rsolv.dev) across these languages:
 
 ### Languages
 - JavaScript/TypeScript
@@ -195,7 +195,7 @@ jobs:
 
 ## Limitations
 
-- Pattern matching uses 170+ regex-based patterns with AST validation for false positive filtering
+- Pattern matching uses regex-based detection patterns with AST validation for false positive filtering
 - Large repositories may take several minutes to scan
 - Binary files and files over 1MB are skipped
 

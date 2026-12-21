@@ -167,9 +167,8 @@ describe('Educational PR Creation', () => {
 
       // GREEN: Should include RSOLV's unique value
       expect(result.educationalContent).toContain('RSOLV');
-      expect(result.educationalContent).toContain('181 patterns');
-      expect(result.educationalContent).toContain('Success-based pricing');
-      expect(result.educationalContent).toContain('only pay for deployed fixes');
+      expect(result.educationalContent).toContain('Proves each vulnerability with a failing test');
+      expect(result.educationalContent).not.toMatch(/\b\d+\+? patterns|\d+ languages|only pay for|deployed fixes/i);
     });
   });
 
@@ -237,8 +236,10 @@ describe('Educational PR Creation', () => {
       expect(globalPRBody).toContain('🔧 How This Fix Works');
       expect(globalPRBody).toContain('✅ Best Practices');
       expect(globalPRBody).toContain('🤖 About RSOLV');
-      expect(globalPRBody).toContain('Success-based pricing');
-      expect(globalPRBody).toContain('181+ patterns');
+      // M3: no stale coverage counts and no per-deployed-fix billing claim (billing is per validation)
+      expect(globalPRBody).not.toMatch(/\b\d+\+? patterns|\d+ languages/i);
+      expect(globalPRBody).not.toMatch(/success-based pricing|only pay for|get deployed|deployed fixes/i);
+      expect(globalGitCommands.join('\n')).not.toMatch(/\b\d+\+? patterns|\d+ languages|only pay for|deployed fixes/i);
     });
   });
 

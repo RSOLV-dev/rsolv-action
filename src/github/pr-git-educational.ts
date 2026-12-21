@@ -423,8 +423,7 @@ function generateEducationalContent(
   sections.push('');
   sections.push('## About RSOLV');
   sections.push('RSOLV automatically fixes security vulnerabilities, not just detects them.');
-  sections.push('- 181 patterns across 8 languages and frameworks');
-  sections.push('- Success-based pricing: only pay for deployed fixes');
+  sections.push('- Proves each vulnerability with a failing test before writing a fix');
   sections.push('- Detects AI-specific vulnerabilities others miss');
   sections.push('- AST-based analysis for minimal false positives');
 
@@ -663,9 +662,8 @@ function generateEducationalPrBody(
   sections.push('');
   sections.push('**What makes RSOLV different:**');
   sections.push('- 🔧 **Fixes, not just reports:** We generate working code, not just vulnerability lists');
-  sections.push('- 💰 **Success-based pricing:** Only pay for fixes that get deployed');
   sections.push('- 🤖 **AI-aware security:** Detect vulnerabilities specific to AI-generated code');
-  sections.push('- 🎯 **181+ patterns:** Comprehensive coverage across 8 languages and frameworks');
+  sections.push('- 🧪 **Proof first:** A failing test proves the vulnerability before a fix is written');
   sections.push('- 🌳 **AST-based analysis:** Minimal false positives through syntax tree parsing');
   sections.push('');
   

@@ -236,7 +236,7 @@ gh pr checks <pr-number>
 ### Overall Quality
 - ✅ Generated tests are runnable
 - ✅ Tests catch real vulnerabilities
-- ✅ No false positives in validation
+- ✅ Every validated finding has a failing test that proves it
 - ✅ Clear feedback on failures
 
 ## Reporting Issues
