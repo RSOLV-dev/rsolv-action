@@ -102,7 +102,7 @@ GitHub Actions matrix strategy -- one vulnerability per PR, no scope leak.
 
 ### 2. VALIDATE Phase -- Proving Vulnerabilities Exist
 - For each issue, RSOLV generates an executable RED test that exploits the vulnerability
-- If the test does not fail, the vulnerability is not reported (false positive filtering)
+- If the test does not fail, no fix is written; the issue stays open for you to review
 - Test frameworks: Jest, pytest, RSpec, ExUnit -- whatever your project already uses
 
 ### 3. MITIGATE Phase -- Applying Fixes
