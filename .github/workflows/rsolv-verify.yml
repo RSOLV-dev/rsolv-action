@@ -94,6 +94,7 @@ jobs:
           }
           run_host version
           # END install-host
-          role_env=("${job_env[@]}")
+          # SidecarHost admits a sidecar plan only on RUNNER_ENVIRONMENT=github-hosted.
+          role_env=("${job_env[@]}" RUNNER_ENVIRONMENT="${RUNNER_ENVIRONMENT-}")
           [ "$EXACT_RUNTIME_VERSIONS" != true ] || role_env+=(RSOLV_EXACT_RUNTIME_VERSIONS=true)
           run_host verify --issue "$ISSUE"
