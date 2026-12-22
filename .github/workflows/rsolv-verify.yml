@@ -34,9 +34,9 @@ jobs:
     outputs:
       outcome: ${{ steps.host.outputs.outcome }}
     env:
-      RSOLV_HOST_VERSION: "0.2.2"
-      RSOLV_HOST_SHA256_X64: "9a137a4c02bdde81af4bf31131c3ef999e7c0d65807ece7ce6094d9b676f9763"
-      RSOLV_HOST_SHA256_ARM64: "73aa82536cd821c44663adffeba4136f699afc3123850b90dfd35a22a005d1f6"
+      RSOLV_HOST_VERSION: "0.3.0"
+      RSOLV_HOST_SHA256_X64: "79308bb4a1319f028e9cd9f7075ebba9c51c5d0bef3264b1bdc6efb8ae91a4eb"
+      RSOLV_HOST_SHA256_ARM64: "a5071c6940970f28f7c0aef3748c1e4c4265326fae0ad07165859aa71791ff61"
     steps:
       # The run's commit is the scanned base (RFC-150 §3); the host checks HEAD against it.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
