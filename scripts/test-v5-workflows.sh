@@ -276,6 +276,7 @@ if [ "$1" = version ]; then
   exit 0
 fi
 echo "KEYS ${RSOLV_DECISION_KEYS-}" >>"$log"
+echo "RUNNER_ENVIRONMENT ${RUNNER_ENVIRONMENT-unset}" >>"$log"
 rcs=$(cat "$RUNNER_TEMP/rcs" 2>/dev/null)
 rc=${rcs%% *}
 echo "${rcs#"$rc"}" | sed 's/^ //' >"$RUNNER_TEMP/rcs"
@@ -305,7 +306,7 @@ run_step() { # workflow job sha rcs [VAR=value ...]; sets $rc, $rt (RUNNER_TEMP)
     ACTIONS_ID_TOKEN_REQUEST_TOKEN=oidc-secret GITHUB_TOKEN=ghs_secret RSOLV_API_URL=https://api.rsolv.ai. \
     ERL_AFLAGS="-eval halt()" LD_PRELOAD=/evil.so RSOLV_HOST_INSTALL_DIR="$t/caller-tree" \
     ISSUE=7 MAX_ISSUES=5 RSOLV_DECISION_KEYS_PRODUCTION="$prod_keys" RSOLV_DECISION_KEYS_STAGING="$staging_keys" \
-    EXACT_RUNTIME_VERSIONS=false "$@" \
+    EXACT_RUNTIME_VERSIONS=false RUNNER_ENVIRONMENT=github-hosted "$@" \
     bash -e "$rt/step.sh" >"$rt/stdout" 2>&1 || rc=$?
 }
 calls() { grep -c '^ARGS' "$rt/calls" 2>/dev/null || echo 0; }
@@ -399,6 +400,8 @@ check "verify: gets the run attempt, the repository and the OIDC request variabl
 valid_verify_outcome() { # exactly one outcome line, and it is one of verify's
   [ "$(grep -c '^outcome=' "$1")" -eq 1 ] && grep -qxE 'outcome=(verified|verify_failed|rejected)' "$1"
 }
+check "verify: RUNNER_ENVIRONMENT reaches the host (SidecarHost refuses a sidecar plan without it)" \
+  grep -qx 'RUNNER_ENVIRONMENT github-hosted' "$rt/calls"
 check "verify: the host's outputs reach GITHUB_OUTPUT" grep -qx 'outcome=verified' "$rt/out"
 check "verify: the outcome is one of verify's" valid_verify_outcome "$rt/out"
 printf 'outcome=mitigated\n' >"$t/bad-outcome"
