@@ -409,6 +409,8 @@ check "verify: work's outcome is not one of verify's" bash -c "$(declare -f vali
 check "verify: no exact-runtime opt-in by default" bash -c "! grep -q RSOLV_EXACT_RUNTIME_VERSIONS <<<'$(env_of 2)'"
 run_step rsolv-verify.yml verify "$stub_sum" "0" EXACT_RUNTIME_VERSIONS=true
 check "verify: the exact-runtime opt-in reaches the host" grep -q 'RSOLV_EXACT_RUNTIME_VERSIONS' <<<"$(env_of 2)"
+run_step rsolv-verify.yml verify "$stub_sum" "0" RUNNER_ENVIRONMENT=self-hosted
+check "verify: RUNNER_ENVIRONMENT is the runner's own, not a fixed value" grep -qx 'RUNNER_ENVIRONMENT self-hosted' "$rt/calls"
 for code in 1 2 3 4; do
   run_step rsolv-verify.yml verify "$stub_sum" "$code 0"
   check "verify: exit $code is not retried" bash -c "[ $rc -eq $code ] && [ $(calls) -eq 2 ]"
