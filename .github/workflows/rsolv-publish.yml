@@ -31,9 +31,9 @@ jobs:
       issues: write
       id-token: write
     env:
-      RSOLV_HOST_VERSION: "0.3.0"
-      RSOLV_HOST_SHA256_X64: "79308bb4a1319f028e9cd9f7075ebba9c51c5d0bef3264b1bdc6efb8ae91a4eb"
-      RSOLV_HOST_SHA256_ARM64: "a5071c6940970f28f7c0aef3748c1e4c4265326fae0ad07165859aa71791ff61"
+      RSOLV_HOST_VERSION: "0.4.0"
+      RSOLV_HOST_SHA256_X64: "b5c6a177043e7178b7cee54269e7980c9e3f08789deab38e1e1ee8962e9be3ee"
+      RSOLV_HOST_SHA256_ARM64: "c710bb965aaef5b0f32c711dbc003150bff3f4202780845a3fe0591f7d2e183b"
     steps:
       - id: host
         name: Publish the signed fix
