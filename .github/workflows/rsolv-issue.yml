@@ -43,10 +43,19 @@ jobs:
       api_url: ${{ inputs.api_url }}
       exact_runtime_versions: ${{ inputs.exact_runtime_versions }}
   publish:
-    needs: verify
-    # Only a verify job that proved RED→GREEN. The host still writes nothing unless the platform
-    # signed a decision for this issue, so this condition only decides whether the job starts.
-    if: needs.verify.outputs.outcome == 'verified'
+    needs: [work, verify]
+    # A verify job that proved RED→GREEN (the pull request), or one that refused the issue, or a
+    # work job whose VALIDATE ended without proof (a refusal: the issue is filed as
+    # rsolv:unconfirmed with the reason as a comment; RFC-151 §5). Only from jobs that succeeded:
+    # never after a job failed, crashed or was cancelled. The host still writes nothing unless the
+    # platform signed a decision for this issue, so this condition only decides whether the job
+    # starts. !cancelled() stops GitHub's implicit success(), which would skip publish whenever
+    # verify was skipped; the result checks stand in for it.
+    if: >-
+      !cancelled() && needs.work.result == 'success' &&
+      ((needs.verify.result == 'success' &&
+      (needs.verify.outputs.outcome == 'verified' || needs.verify.outputs.outcome == 'rejected')) ||
+      (needs.verify.result == 'skipped' && needs.work.outputs.outcome == 'not_validated'))
     uses: ./.github/workflows/rsolv-publish.yml # zizmor: ignore[self-repository]
     permissions:
       contents: write

@@ -219,10 +219,10 @@ Copy [`.github/workflows/TEMPLATE-rsolv-v5.yml`](.github/workflows/TEMPLATE-rsol
 | Workflow | Role | Token permissions |
 |---|---|---|
 | `rsolv-scan.yml` | Scan, register the run, file issues | `contents: read`, `issues: write`, `id-token: write` |
-| `rsolv-issue.yml` | Per issue: calls `rsolv-work.yml`, then `rsolv-verify.yml` when a fix was uploaded | what its jobs need |
+| `rsolv-issue.yml` | Per issue: calls `rsolv-work.yml`, then `rsolv-verify.yml` when a fix was uploaded, then `rsolv-publish.yml` on a verified fix, or on a verify or VALIDATE refusal from a job that succeeded | what its jobs need |
 | `rsolv-work.yml` | VALIDATE and MITIGATE one issue in the sandbox | `contents: read`, `id-token: write` |
 | `rsolv-verify.yml` | RED, then GREEN, for the uploaded fix on a fresh checkout | `contents: read`, `id-token: write` |
-| `rsolv-publish.yml` | The verified test and fix as a pull request | `contents: write`, `pull-requests: write`, `issues: write`, `id-token: write` |
+| `rsolv-publish.yml` | The verified test and fix as a pull request; or, when RSOLV couldn't verify the finding, the issue labelled `rsolv:unconfirmed` with the reason as a comment | `contents: write`, `pull-requests: write`, `issues: write`, `id-token: write` |
 
 Each job downloads the [`rsolv-host`](https://github.com/RSOLV-dev/rsolv-host) client, checks it against a SHA-256 pinned in the workflow before every run, and starts it with a minimal environment. The pins are written only after the release's build provenance verifies (`scripts/pin-host.sh`).
 

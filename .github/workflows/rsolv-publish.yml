@@ -1,5 +1,7 @@
 # RSOLV v5 publish role (RFC-150 §2.2): write the failing test and the fix as two commits, one
-# branch and one pull request, exactly as a decision signed by the platform allows.
+# branch and one pull request, exactly as a decision signed by the platform allows. For a finding
+# RSOLV couldn't verify, the platform signs a refusal instead (RFC-151 §5): the issue is labelled
+# rsolv:unconfirmed and gets one comment with the reason, and nothing else is written.
 # The decision keys below are the platform's public Ed25519 keys (RFC-150 §6.4): a primary and a
 # standby per environment, each trusted until its not_after. A decision signed by any other key
 # is refused before any write. Pinned from the 2026-11-11 ceremony; rotate by day 60

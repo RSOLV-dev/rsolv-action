@@ -86,9 +86,16 @@ const ISSUE_JOBS: Readonly<Record<string, Mapping>> = {
   // rsolv-host Roles.Publish: git data and refs (contents), the pull request (pull-requests),
   // labels and comments on the issue (issues), and its OIDC token for the run token and its
   // own check run (id-token).
+  // RFC-151 §5: a verified verify job's pull request, or a refusal (verify's rejected, work's
+  // not_validated), only from jobs that succeeded.
   publish: {
-    needs: 'verify',
-    if: 'needs.verify.outputs.outcome == \'verified\'',
+    needs: ['work', 'verify'],
+    if: [
+      '!cancelled() && needs.work.result == \'success\' &&',
+      '((needs.verify.result == \'success\' &&',
+      '(needs.verify.outputs.outcome == \'verified\' || needs.verify.outputs.outcome == \'rejected\')) ||',
+      '(needs.verify.result == \'skipped\' && needs.work.outputs.outcome == \'not_validated\'))'
+    ].join(' '),
     uses: './.github/workflows/rsolv-publish.yml',
     permissions: { contents: 'write', 'pull-requests': 'write', issues: 'write', 'id-token': 'write' },
     with: { issue: '${{ inputs.issue }}', api_url: '${{ inputs.api_url }}' }
