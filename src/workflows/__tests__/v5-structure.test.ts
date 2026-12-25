@@ -255,19 +255,30 @@ describe('structureViolations', () => {
     });
   });
 
-  describe('when publish is gated on anything but a verified verify job', () => {
+  describe('when publish is gated on anything but the approved outcomes of jobs that succeeded', () => {
+    // The publish job's whole if: block, replaced with one line.
+    const gated = (condition: string): string =>
+      edited('rsolv-issue.yml', /( {4})if: >-\n(?: {6}.*\n)+/, `$1if: ${JSON.stringify(condition)}\n`);
+
     test.each([
       ['the work job\'s has_patch', 'needs.work.outputs.has_patch == \'true\''],
       ['the work job\'s outcome', 'needs.work.outputs.outcome == \'verified\''],
       ['always()', 'always()'],
-      ['a verify outcome other than verified', 'needs.verify.outputs.outcome != \'rejected\'']
+      ['a verify outcome other than verified', 'needs.verify.outputs.outcome != \'rejected\''],
+      ['the old verified-only gate', 'needs.verify.outputs.outcome == \'verified\''],
+      ['outcomes without the job-result checks',
+        '!cancelled() && (needs.verify.outputs.outcome == \'verified\' || needs.verify.outputs.outcome == \'rejected\' || needs.work.outputs.outcome == \'not_validated\')']
     ])('%s is refused', (_name, condition) => {
-      const source = edited('rsolv-issue.yml', 'if: needs.verify.outputs.outcome == \'verified\'', `if: ${condition}`);
-      expect(structureViolations('rsolv-issue.yml', source)).toContainEqual(expect.stringContaining('publish'));
+      expect(structureViolations('rsolv-issue.yml', gated(condition))).toContainEqual(expect.stringContaining('publish'));
     });
 
     test('a publish job that does not need verify is refused', () => {
-      const source = edited('rsolv-issue.yml', /^( {4})needs: verify$/m, '$1needs: work');
+      const source = edited('rsolv-issue.yml', /^( {4})needs: \[work, verify\]$/m, '$1needs: work');
+      expect(structureViolations('rsolv-issue.yml', source)).toContainEqual(expect.stringContaining('publish'));
+    });
+
+    test('a publish job that does not need work is refused', () => {
+      const source = edited('rsolv-issue.yml', /^( {4})needs: \[work, verify\]$/m, '$1needs: verify');
       expect(structureViolations('rsolv-issue.yml', source)).toContainEqual(expect.stringContaining('publish'));
     });
 
